@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Ponto</title>
+    <link rel="stylesheet" href="css/relatorio.css">
+</head>
+<body>
+    <div class="toolbar">
+        <label>Mês: <input type="text" id="mes" data-mask="mes" placeholder="mm/aaaa" maxlength="7" size="8"></label>
+        <button id="btn-imprimir" type="button">🖨 Imprimir / Salvar PDF</button>
+    </div>
+
+    <main class="folha" id="folha">
+        <p class="carregando">Carregando...</p>
+    </main>
+
+    <script src="js/util.js"></script>
+    <script src="js/relatorio.js"></script>
+</body>
+</html>

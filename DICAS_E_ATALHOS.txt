@@ -1,0 +1,243 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                     💡 DICAS E ATALHOS ÚTEIS                             ║
+║            Ponto Eletrônico - Sistema de Controle de Ponto                ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+
+🎯 ACESSO RÁPIDO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Criar atalho no Desktop:
+   1. Abra: C:\Aplicação Ponto Eletrônico
+   2. Clique direito em iniciar-python.bat
+   3. Selecione: "Enviar para" > "Área de trabalho (criar atalho)"
+   4. Pronto! Duplo clique para iniciar o servidor
+
+
+📌 ENCONTRAR O IP DO SEU COMPUTADOR:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WINDOWS:
+   1. Pressione: Windows + R
+   2. Digite: cmd
+   3. Digite: ipconfig
+   4. Procure por "IPv4 Address" (ex: 192.168.1.50)
+   5. No celular: http://192.168.1.50:3000
+
+MAC/LINUX:
+   1. Abra: Terminal
+   2. Digite: ifconfig
+   3. Procure por "inet" (ex: 192.168.1.50)
+   4. No celular: http://192.168.1.50:3000
+
+
+⌨️ ATALHOS DE TECLADO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+INICIAR/PARAR SERVIDOR:
+   • Duplo clique: iniciar-python.bat
+   • No terminal: Ctrl+C (para parar)
+
+ATUALIZAR PÁGINA:
+   • Windows/Linux: F5 ou Ctrl+R
+   • Mac: Cmd+R
+   • Atualizar cache: Ctrl+Shift+R (ou Cmd+Shift+R no Mac)
+
+ENCONTRAR ALGO NA PÁGINA:
+   • Windows/Mac/Linux: Ctrl+F (ou Cmd+F)
+
+IMPRIMIR RELATÓRIO:
+   • Windows/Mac/Linux: Ctrl+P (ou Cmd+P)
+   • Selecione "Salvar como PDF"
+
+
+🔧 CONFIGURAÇÕES AVANÇADAS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+MUDAR A PORTA (padrão: 3000):
+   1. Abra: server.py com bloco de notas
+   2. Encontre a linha: PORT = 3000
+   3. Altere para: PORT = 3001 (ou qualquer outra)
+   4. Salve o arquivo
+   5. Reinicie o servidor
+
+MUDAR HORÁRIO DO ALMOÇO (padrão: 11:00 às 12:00):
+   1. Abra: server.py com bloco de notas
+   2. Encontre as linhas:
+      ALMOCO_INICIO = '11:00:00'
+      ALMOCO_FIM = '12:00:00'
+   3. Altere os horários conforme necessário
+   4. Salve o arquivo
+   5. Reinicie o servidor
+
+MUDAR JORNADA SEMANAL (padrão: 9h de seg a qui, 8h na sexta, 0h sábado e domingo):
+   1. Abra: server.py com bloco de notas
+   2. Encontre a linha: JORNADA_PADRAO = [9, 9, 9, 9, 8, 0, 0]
+   3. Os números são: [seg, ter, qua, qui, sex, sab, dom]
+   4. Altere conforme a jornada desejada
+   5. Salve o arquivo
+   6. Reinicie o servidor
+
+
+📱 USAR EM MÚLTIPLOS DISPOSITIVOS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Todos os dispositivos devem estar na MESMA REDE WiFi:
+   1. Computador: Inicia o servidor (http://localhost:3000)
+   2. Celular: Acessa via IP (http://192.168.1.50:3000)
+   3. Tablet: Acessa via IP (http://192.168.1.50:3000)
+
+Os dados são sincronizados automaticamente em tempo real!
+
+
+💾 FAZER BACKUP DOS DADOS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BACKUP COMPLETO:
+   1. Feche a aplicação
+   2. Copie a pasta inteira: C:\Aplicação Ponto Eletrônico
+   3. Cole em um local seguro (pen drive, nuvem, etc)
+
+BACKUP DO BANCO DE DADOS APENAS:
+   1. Copie o arquivo: data/ponto.db
+   2. Cole em um local seguro
+
+RESTAURAR DO BACKUP:
+   1. Feche a aplicação
+   2. Copie o arquivo/pasta de backup
+   3. Cole no local original
+
+CRIAR CÓPIA EM NUVEM (Google Drive, OneDrive, Dropbox):
+   1. Copie a pasta: C:\Aplicação Ponto Eletrônico
+   2. Cole na nuvem
+   3. Para usar: acesse de lá e execute iniciar-python.bat
+
+
+🐛 RESOLVER PROBLEMAS COMUNS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROBLEMA: Página não carrega
+SOLUÇÃO:
+   • Atualizar página: F5
+   • Verificar URL: http://localhost:3000 (não esqueca o :3000)
+   • Restart server: Feche e abra novamente
+
+PROBLEMA: Dados não aparecem
+SOLUÇÃO:
+   • Atualizar página: Ctrl+Shift+R (limpar cache)
+   • Verificar se servidor está rodando
+   • Verificar arquivo: data/ponto.db existe?
+
+PROBLEMA: Erro de permissão ao salvar
+SOLUÇÃO:
+   • Executar como administrador: Clique direito em iniciar-python.bat > "Executar como administrador"
+   • Ou paste a pasta em: C:\ (raiz) em vez de Documentos
+
+PROBLEMA: Porta 3000 em uso
+SOLUÇÃO:
+   • Mude a porta em server.py (veja "CONFIGURAÇÕES AVANÇADAS")
+   • Ou feche outro programa usando porta 3000
+   • Para encontrar o programa: Abra Task Manager (Ctrl+Shift+Esc)
+
+PROBLEMA: Não consegue acessar via WiFi
+SOLUÇÃO:
+   • Certifique-se que está na mesma rede WiFi
+   • Ping o IP: ping 192.168.1.50 (substitua pelo seu IP)
+   • Teste primeiro no localhost: http://localhost:3000
+   • Desabilite firewall temporariamente para testar
+   • Verifique se porta 3000 não está bloqueada
+
+PROBLEMA: Esqueceu a senha de admin
+SOLUÇÃO:
+   • Excluir arquivo: data/ponto.db
+   • Reiniciar servidor
+   • Fará reset com dados iniciais
+
+
+🔐 SEGURANÇA:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BOAS PRÁTICAS:
+   ✓ Mude a senha padrão assim que fazer login
+   ✓ Use senhas fortes (números, letras, caracteres especiais)
+   ✓ Não compartilhe arquivo server.py em lugar público
+   ✓ Faça backup regularmente dos dados
+   ✓ Use https:// se acessar pela internet (configure nginx/Apache)
+   ✓ Não deixe o servidor rodando indefinidamente sem necessidade
+
+NOTA DE SEGURANÇA:
+   ⚠️ Este é um sistema para uso LOCAL em rede confiável.
+      Para uso em INTERNET ou ambiente de PRODUÇÃO:
+      • Implemente autenticação JWT
+      • Use HTTPS com certificado SSL
+      • Implemente rate limiting
+      • Adicione validação de entrada
+      • Configure firewall apropriadamente
+
+
+📊 USAR DADOS COM EXCEL:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Os dados são armazenados em SQLite (data/ponto.db).
+
+Para exportar para Excel:
+   1. Instale um leitor SQLite (ex: SQLite Browser)
+   2. Abra data/ponto.db
+   3. Exporte as tabelas para CSV
+   4. Abra CSV no Excel e formate conforme necessário
+
+Alternativa:
+   • Use a função "Relatório" na aplicação
+   • Clique em "Imprimir/Salvar PDF"
+   • Pode converter PDF para Excel depois
+
+
+🌐 ACESSAR DE FORA DA REDE (Internet):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ NÃO RECOMENDADO SEM SEGURANÇA!
+
+Se precisar (com cautela):
+   1. Encontre IP público: Google "What is my IP"
+   2. Configure port forwarding no roteador
+   3. Use um nome de domínio (opcional)
+   4. IMPORTANTE: Implemente HTTPS e autenticação forte!
+
+Recomendação: Use VPN ou acesso remoto profissional (TeamViewer, AnyDesk)
+
+
+📞 VERIFICAR LOGS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Erros e informações são salvos em: logs/server.log
+
+Para ler:
+   1. Abra: C:\Aplicação Ponto Eletrônico\logs\server.log
+   2. Com bloco de notas ou editor de texto
+   3. Ou no terminal: type logs\server.log
+
+
+✨ DICAS EXTRAS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+INICIAR AUTOMATICAMENTE COM WINDOWS:
+   1. Abra Agendador de Tarefas (Windows)
+   2. Crie tarefa para executar iniciar-python.bat no logon
+   3. Ou use: iniciar.bat > [2] Instalar como serviço
+
+USAR COM GOOGLE DRIVE:
+   1. Copie pasta para Google Drive
+   2. Sincronize com Drive File Stream (ou similar)
+   3. Execute de lá
+   4. Use "L - ao fazer logon" para iniciar automaticamente
+
+USAR COM VÁRIOS COMPUTADORES:
+   1. Coloque pasta em unidade compartilhada (rede)
+   2. Acesse de cada computador pela rede
+   3. Dados são centralizados (apenas um servidor)
+
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                  Dúvidas? Consulte a documentação!                       ║
+║              README.md | GUIA_INICIO.txt | FAQ.md                        ║
+╚═══════════════════════════════════════════════════════════════════════════╝

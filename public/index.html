@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ponto Eletrônico</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Tela de Login -->
+        <div id="login-screen" class="screen active">
+            <div class="container-login">
+                <div class="login-box">
+                    <div class="login-header">
+                        <h1>🕐 Ponto Eletrônico</h1>
+                        <p>Sistema de Controle de Entrada e Saída</p>
+                    </div>
+
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="seu@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="senha">Senha</label>
+                            <input type="password" id="senha" placeholder="Sua senha" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large">
+                            Entrar
+                        </button>
+                    </form>
+
+                    <div class="login-footer">
+                        <small>Credenciais padrão: admin@ponto.local / 123456</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela Principal -->
+        <div id="main-screen" class="screen">
+            <div class="header">
+                <div class="header-top">
+                    <h1>Ponto Eletrônico</h1>
+                    <button id="logout-btn" class="btn-logout">Sair</button>
+                </div>
+                <div class="user-info">
+                    <div>
+                        <p class="label">Bem-vindo,</p>
+                        <p class="nome-usuario"></p>
+                    </div>
+                    <div class="horario-atual">
+                        <p class="label">Horário</p>
+                        <p class="hora" id="hora-atual">00:00:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <!-- Registros do dia -->
+                <section class="registros-dia">
+                    <h2>Registros de Hoje</h2>
+                    <div id="lista-registros-dia" class="registros-list">
+                        <p class="empty-state">Nenhum registro ainda</p>
+                    </div>
+                </section>
+
+                <!-- Buttons de ação -->
+                <section class="acoes">
+                    <button id="btn-entrada" class="btn btn-entrada" data-tipo="entrada">
+                        ➜ Entrada
+                    </button>
+                    <button id="btn-saida" class="btn btn-saida" data-tipo="saida">
+                        ← Saída
+                    </button>
+                </section>
+                <p class="nota-almoco">🍽 Almoço automático: 11:00:00 às 12:00:00</p>
+
+                <!-- Resumo do dia -->
+                <section class="resumo-dia">
+                    <h2>Resumo</h2>
+                    <div class="resumo-grid">
+                        <div class="resumo-card">
+                            <span class="label">Primeira Entrada</span>
+                            <span class="valor" id="primeira-entrada">--:--</span>
+                        </div>
+                        <div class="resumo-card">
+                            <span class="label">Última Saída</span>
+                            <span class="valor" id="ultima-saida">--:--</span>
+                        </div>
+                        <div class="resumo-card">
+                            <span class="label">Horas Trabalhadas</span>
+                            <span class="valor" id="horas-trabalhadas">0h</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tabs de navegação -->
+                <nav class="bottom-nav">
+                    <button class="nav-btn active" data-tab="dia">
+                        📅 Hoje
+                    </button>
+                    <button class="nav-btn" data-tab="historico">
+                        📊 Histórico
+                    </button>
+                    <button class="nav-btn admin-only" data-tab="relatorio">
+                        📄 Relatório
+                    </button>
+                    <button class="nav-btn admin-only" data-tab="lancamentos">
+                        🗓 Lançamentos
+                    </button>
+                    <button class="nav-btn admin-only" data-tab="admin">
+                        ⚙️ Gerenciar
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Tab: Histórico -->
+        <div id="historico-screen" class="screen">
+            <div class="header">
+                <button class="btn-back">← Voltar</button>
+                <h1>Histórico</h1>
+            </div>
+
+            <div class="main-content">
+                <div class="filter-group">
+                    <select id="filter-dias">
+                        <option value="7">Últimos 7 dias</option>
+                        <option value="30">Últimos 30 dias</option>
+                        <option value="90">Últimos 90 dias</option>
+                    </select>
+                </div>
+
+                <div id="lista-historico" class="registros-list">
+                    <p class="empty-state">Carregando...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Relatório -->
+        <div id="relatorio-screen" class="screen">
+            <div class="header">
+                <button class="btn-back">← Voltar</button>
+                <h1>Relatório de Ponto</h1>
+            </div>
+
+            <div class="main-content">
+                <section class="painel">
+                    <h2>Gerar relatório mensal</h2>
+                    <div class="form-group">
+                        <label for="rel-usuario">Funcionário</label>
+                        <select id="rel-usuario"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="rel-mes">Mês de referência</label>
+                        <input type="text" id="rel-mes" data-mask="mes" placeholder="mm/aaaa" maxlength="7">
+                    </div>
+                    <button id="btn-gerar-relatorio" class="btn btn-primary btn-large">
+                        📄 Abrir relatório para impressão
+                    </button>
+                </section>
+
+                <section class="painel">
+                    <h2>Ajustar batida</h2>
+                    <p class="ajuda">Use para corrigir esquecimentos. Deixe a hora vazia para remover a batida.</p>
+                    <div class="form-group">
+                        <label for="adj-usuario">Funcionário</label>
+                        <select id="adj-usuario"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="adj-data">Data</label>
+                        <input type="text" id="adj-data" data-mask="data" placeholder="dd/mm/aaaa" maxlength="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="adj-tipo">Batida</label>
+                        <select id="adj-tipo">
+                            <option value="entrada">Entrada</option>
+                            <option value="saida">Saída</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="adj-hora">Hora</label>
+                        <input type="text" id="adj-hora" data-mask="hora" placeholder="hh:mm:ss (24h)" maxlength="8">
+                    </div>
+                    <button id="btn-ajustar" class="btn btn-primary btn-large">Salvar ajuste</button>
+                </section>
+            </div>
+        </div>
+
+        <!-- Tab: Lançamentos (atestados e feriados) -->
+        <div id="lancamentos-screen" class="screen">
+            <div class="header">
+                <button class="btn-back">← Voltar</button>
+                <h1>Atestados e Feriados</h1>
+            </div>
+
+            <div class="main-content">
+                <div class="segmentos">
+                    <button class="segmento active" data-seg="atestados">🩺 Atestados</button>
+                    <button class="segmento" data-seg="feriados">🎉 Feriados</button>
+                </div>
+
+                <!-- Atestados -->
+                <div id="seg-atestados">
+                    <section class="painel">
+                        <h2>Lançar atestado</h2>
+                        <div class="form-group">
+                            <label for="at-usuario">Funcionário</label>
+                            <select id="at-usuario"></select>
+                        </div>
+                        <div class="form-linha">
+                            <div class="form-group">
+                                <label for="at-inicio">De</label>
+                                <input type="text" id="at-inicio" data-mask="data" placeholder="dd/mm/aaaa" maxlength="10">
+                            </div>
+                            <div class="form-group">
+                                <label for="at-fim">Até</label>
+                                <input type="text" id="at-fim" data-mask="data" placeholder="dd/mm/aaaa" maxlength="10">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="at-horas">Horas abonadas (opcional)</label>
+                            <input type="number" id="at-horas" min="0.25" max="24" step="0.25" placeholder="Vazio = dia(s) inteiro(s)">
+                            <small class="ajuda">Preencha só para atestado de comparecimento/parcial, em um único dia.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="at-desc">Observação</label>
+                            <input type="text" id="at-desc" placeholder="Ex.: Atestado médico">
+                        </div>
+                        <button id="btn-add-atestado" class="btn btn-primary btn-large">Lançar atestado</button>
+                    </section>
+
+                    <section class="painel">
+                        <h2>Atestados lançados</h2>
+                        <div class="filter-group">
+                            <select id="at-filtro-usuario"></select>
+                        </div>
+                        <div id="lista-atestados"></div>
+                    </section>
+                </div>
+
+                <!-- Feriados -->
+                <div id="seg-feriados" style="display: none;">
+                    <section class="painel">
+                        <h2>Lançar feriado</h2>
+                        <div class="form-group">
+                            <label for="fer-data">Data</label>
+                            <input type="text" id="fer-data" data-mask="data" placeholder="dd/mm/aaaa" maxlength="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="fer-desc">Descrição</label>
+                            <input type="text" id="fer-desc" placeholder="Ex.: Aniversário de Brasília">
+                        </div>
+                        <label class="check check-bloco">
+                            <input type="checkbox" id="fer-anual"> Repetir todo ano
+                        </label>
+                        <button id="btn-add-feriado" class="btn btn-primary btn-large">Lançar feriado</button>
+
+                        <div class="movel">
+                            <label for="fer-movel">Feriados móveis do ano selecionado</label>
+                            <div class="movel-linha">
+                                <select id="fer-movel">
+                                    <option value="carnaval">Carnaval (terça-feira)</option>
+                                    <option value="sexta">Sexta-feira Santa</option>
+                                    <option value="corpus">Corpus Christi</option>
+                                </select>
+                                <button id="btn-add-movel" class="btn btn-secondary" type="button">Adicionar</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="painel">
+                        <div class="painel-topo">
+                            <h2>Feriados do ano</h2>
+                            <select id="fer-ano"></select>
+                        </div>
+                        <div id="lista-feriados"></div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Admin -->
+        <div id="admin-screen" class="screen">
+            <div class="header">
+                <button class="btn-back">← Voltar</button>
+                <h1>Gerenciar</h1>
+            </div>
+
+            <div class="main-content">
+                <section class="painel">
+                    <h2>Usuários</h2>
+                    <button id="btn-novo-usuario" class="btn btn-primary">
+                        + Novo Usuário
+                    </button>
+
+                    <div id="lista-usuarios" class="usuarios-list">
+                        <p class="empty-state">Carregando...</p>
+                    </div>
+                </section>
+
+                <section class="painel">
+                    <h2>Configuração do relatório</h2>
+                    <div class="form-group">
+                        <label for="cfg-empregador">Empregador (nome e CPF/CNPJ)</label>
+                        <input type="text" id="cfg-empregador">
+                    </div>
+                    <div class="form-group">
+                        <label for="cfg-endereco">Endereço e telefone</label>
+                        <input type="text" id="cfg-endereco">
+                    </div>
+
+                    <label class="label-bloco">Horas a trabalhar por dia</label>
+                    <div class="jornada-grid" id="cfg-jornada">
+                        <div><span>Seg</span><input type="number" min="0" max="24" step="0.25"></div>
+                        <div><span>Ter</span><input type="number" min="0" max="24" step="0.25"></div>
+                        <div><span>Qua</span><input type="number" min="0" max="24" step="0.25"></div>
+                        <div><span>Qui</span><input type="number" min="0" max="24" step="0.25"></div>
+                        <div><span>Sex</span><input type="number" min="0" max="24" step="0.25"></div>
+                        <div><span>Sáb</span><input type="number" min="0" max="24" step="0.25"></div>
+                        <div><span>Dom</span><input type="number" min="0" max="24" step="0.25"></div>
+                    </div>
+
+                    <button id="btn-salvar-config" class="btn btn-primary btn-large">Salvar configurações</button>
+                </section>
+            </div>
+        </div>
+
+        <!-- Modal: Novo Usuário -->
+        <div id="modal-usuario" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Novo Usuário</h2>
+                    <button class="btn-close">✕</button>
+                </div>
+
+                <form id="form-usuario">
+                    <div class="form-group">
+                        <label for="user-nome">Nome</label>
+                        <input type="text" id="user-nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-email">Email</label>
+                        <input type="email" id="user-email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-senha">Senha</label>
+                        <input type="password" id="user-senha" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-cpf">CPF</label>
+                        <input type="text" id="user-cpf" placeholder="000.000.000-00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-matricula">Matrícula</label>
+                        <input type="text" id="user-matricula">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-departamento">Departamento</label>
+                        <input type="text" id="user-departamento">
+                    </div>
+
+                    <label class="check check-bloco">
+                        <input type="checkbox" id="user-admin"> Administrador (acessa relatórios e ajustes)
+                    </label>
+
+                    <button type="submit" class="btn btn-primary btn-large">
+                        Criar Usuário
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toast de notificação -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="js/util.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #e5e7eb;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    background: #fff;
+    border-bottom: 1px solid #d1d5db;
+    position: sticky;
+    top: 0;
+}
+
+.toolbar input,
+.toolbar button {
+    padding: 8px 12px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid #c7c9d1;
+}
+
+.toolbar button {
+    background: #6366f1;
+    border-color: #6366f1;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.folha {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 16px auto;
+    padding: 12mm 10mm;
+    background: #fff;
+    font-size: 9px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.carregando { text-align: center; padding: 40px; font-size: 14px; }
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px solid #111;
+    border-bottom: 0;
+    padding: 4px 6px;
+}
+
+.cab-esq strong,
+.cab-dir span { display: block; }
+
+.cab-esq strong { font-size: 8.5px; line-height: 1.35; }
+.cab-dir { font-size: 8.5px; font-weight: 700; white-space: nowrap; }
+
+.mes-ref {
+    border: 1px solid #111;
+    padding: 6px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #111;
+    border-top: 0;
+}
+
+th {
+    font-size: 7px;
+    font-weight: 600;
+    padding: 5px 2px;
+    border-bottom: 1px solid #111;
+    text-align: center;
+}
+
+td {
+    padding: 4.5px 2px;
+    text-align: center;
+    font-size: 9px;
+    white-space: nowrap;
+    border-bottom: 1px solid #eee;
+}
+
+.esq { text-align: left; padding-left: 6px; }
+
+th.obs,
+td.obs {
+    text-align: left;
+    padding-left: 6px;
+    font-size: 7.5px;
+    font-weight: 700;
+    white-space: normal;
+}
+
+tr.funcionario td {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px;
+    border-bottom: 1px solid #111;
+    background: #fafafa;
+}
+
+tr.feriado td { font-weight: 700; }
+
+tfoot td {
+    border-top: 1px solid #111;
+    border-bottom: 0;
+    padding: 8px 2px;
+    font-size: 9.5px;
+    font-weight: 600;
+}
+
+tfoot td.obs { font-size: 9.5px; }
+
+.totais-rotulo {
+    text-align: left;
+    padding-left: 60px;
+    letter-spacing: 1px;
+}
+
+.assinatura {
+    width: 320px;
+    margin: 60px auto 0;
+    text-align: center;
+}
+
+.assinatura .linha { border-top: 1px solid #111; margin-bottom: 4px; }
+.assinatura strong { display: block; font-size: 10px; line-height: 1.4; }
+
+@media print {
+    @page { size: A4 portrait; margin: 8mm; }
+
+    body { background: #fff; }
+    .toolbar { display: none; }
+
+    .folha {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    tr { break-inside: avoid; }
+}
+
+@media (max-width: 900px) {
+    .folha { width: auto; margin: 0; padding: 8px; overflow-x: auto; }
+    table { min-width: 760px; }
+}
